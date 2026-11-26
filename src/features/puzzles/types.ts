@@ -15,4 +15,5 @@ export interface Puzzle {
 export interface CustomPuzzlePayload {
   theme: string;
   words: string[];
+  clue?: string;
 }

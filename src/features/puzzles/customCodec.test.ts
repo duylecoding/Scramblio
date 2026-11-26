@@ -30,17 +30,25 @@ describe("customCodec", () => {
     expect(validateCustomPuzzle("Test", ["cat1", "dog"]).valid).toBe(false);
   });
 
-  it("round-trips encoded puzzles through URL query strings", () => {
-    const payload = { theme: "Cats & Dogs", words: ["bark", "meow", "paws"] };
+  it("round-trips encoded puzzles and optional clues through URL query strings", () => {
+    const payload = {
+      theme: "Cats & Dogs",
+      words: ["bark", "meow", "paws"],
+      clue: "Furry friends speak softly on four padded feet.",
+    };
     const code = encodeCustomPuzzle(payload);
     const decoded = decodeCustomPuzzle(code);
     expect(decoded).not.toBeNull();
     expect(decoded?.theme).toBe("Cats & Dogs");
     expect(decoded?.words).toEqual(["bark", "meow", "paws"]);
+    expect(decoded?.clue).toBe(
+      "Furry friends speak softly on four padded feet."
+    );
 
     const url = buildCustomPuzzleUrl(payload, "https://scramblio.example/");
     const parsed = readCustomPuzzleFromSearch(new URL(url).search);
     expect(parsed?.words).toEqual(["bark", "meow", "paws"]);
+    expect(parsed?.clue).toBe(payload.clue);
   });
 
   it("returns null on corrupted encoded strings", () => {
@@ -58,7 +66,7 @@ describe("daily puzzle", () => {
     expect(getPreviousDateKey("2026-03-01")).toBe("2026-02-28");
   });
 
-  it("ensures every curated puzzle in the catalog has unique valid words", () => {
+  it("ensures every curated puzzle has valid words and a spoiler-free opening clue", () => {
     expect(PUZZLE_CATALOG.length).toBeGreaterThanOrEqual(50);
     const ids = new Set<string>();
     for (const puzzle of PUZZLE_CATALOG) {
@@ -68,6 +76,18 @@ describe("daily puzzle", () => {
       expect(check.valid, `Invalid puzzle ${puzzle.id}: ${check.error}`).toBe(
         true
       );
+      expect(
+        puzzle.clue && puzzle.clue.trim().length >= 20,
+        `Missing clue for ${puzzle.id}`
+      ).toBe(true);
+      const clueLower = puzzle.clue!.toLowerCase();
+      for (const word of puzzle.words) {
+        const leakRegex = new RegExp(`\\b${word}\\b`, "i");
+        expect(
+          leakRegex.test(clueLower),
+          `Clue for ${puzzle.id} leaks target word "${word}": ${puzzle.clue}`
+        ).toBe(false);
+      }
     }
   });
 });

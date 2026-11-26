@@ -85,6 +85,60 @@
   color: var(--text-secondary);
 }
 
+.clueCard {
+  margin-top: var(--space-2);
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  animation: fadeSlideUp var(--dur-normal) var(--ease-snappy);
+}
+
+.clueIcon {
+  color: var(--color-gold);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.clueText {
+  margin: 0;
+  flex: 1;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.clueHiddenText {
+  flex: 1;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.clueToggle {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  transition: color var(--dur-fast), background var(--dur-fast);
+}
+
+.clueToggle:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface-hover);
+}
+
 .toast {
   width: 100%;
   text-align: center;

@@ -1,4 +1,5 @@
 import { LIFESTYLE_PUZZLES } from "./catalogLifestyle";
+import { PUZZLE_CLUES } from "./clues";
 import type { Puzzle } from "./types";
 
 const CORE_PUZZLES: Puzzle[] = [
@@ -173,11 +174,16 @@ const CORE_PUZZLES: Puzzle[] = [
   },
 ];
 
-export const PUZZLE_CATALOG: Puzzle[] = [
+const RAW_CATALOG: Puzzle[] = [
   CORE_PUZZLES[0],
   ...LIFESTYLE_PUZZLES,
   ...CORE_PUZZLES.slice(1),
 ];
+
+export const PUZZLE_CATALOG: Puzzle[] = RAW_CATALOG.map((puzzle) => ({
+  ...puzzle,
+  clue: PUZZLE_CLUES[puzzle.id] ?? puzzle.clue,
+}));
 
 export function getPuzzleById(id: string): Puzzle | undefined {
   return PUZZLE_CATALOG.find((p) => p.id === id);

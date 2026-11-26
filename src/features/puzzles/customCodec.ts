@@ -5,6 +5,7 @@ export const MAX_CUSTOM_WORDS = 6;
 export const MIN_WORD_LENGTH = 2;
 export const MAX_WORD_LENGTH = 14;
 export const MAX_TOTAL_LETTERS = 48;
+export const MAX_CLUE_LENGTH = 160;
 
 export interface ValidationResult {
   valid: boolean;
@@ -14,13 +15,22 @@ export interface ValidationResult {
 
 export function validateCustomPuzzle(
   theme: string,
-  rawWords: string[]
+  rawWords: string[],
+  rawClue: string = ""
 ): ValidationResult {
   const cleanTheme = theme.trim();
   if (!cleanTheme || cleanTheme.length > 40) {
     return {
       valid: false,
       error: "Theme must be between 1 and 40 characters.",
+    };
+  }
+
+  const cleanClue = rawClue.trim();
+  if (cleanClue.length > MAX_CLUE_LENGTH) {
+    return {
+      valid: false,
+      error: `Clue must be ${MAX_CLUE_LENGTH} characters or fewer.`,
     };
   }
 
@@ -73,7 +83,11 @@ export function validateCustomPuzzle(
 
   return {
     valid: true,
-    normalized: { theme: cleanTheme, words: cleanedWords },
+    normalized: {
+      theme: cleanTheme,
+      words: cleanedWords,
+      ...(cleanClue ? { clue: cleanClue } : {}),
+    },
   };
 }
 
@@ -98,7 +112,14 @@ function fromBase64Url(encoded: string): string {
 }
 
 export function encodeCustomPuzzle(payload: CustomPuzzlePayload): string {
-  return toBase64Url(JSON.stringify({ t: payload.theme, w: payload.words }));
+  const compact: { t: string; w: string[]; c?: string } = {
+    t: payload.theme,
+    w: payload.words,
+  };
+  if (payload.clue?.trim()) {
+    compact.c = payload.clue.trim();
+  }
+  return toBase64Url(JSON.stringify(compact));
 }
 
 export function decodeCustomPuzzle(encoded: string): Puzzle | null {
@@ -106,12 +127,14 @@ export function decodeCustomPuzzle(encoded: string): Puzzle | null {
     const raw = JSON.parse(fromBase64Url(encoded)) as {
       t?: unknown;
       w?: unknown;
+      c?: unknown;
     };
     if (typeof raw.t !== "string" || !Array.isArray(raw.w)) {
       return null;
     }
     const words = raw.w.filter((item): item is string => typeof item === "string");
-    const result = validateCustomPuzzle(raw.t, words);
+    const rawClue = typeof raw.c === "string" ? raw.c : "";
+    const result = validateCustomPuzzle(raw.t, words, rawClue);
     if (!result.valid || !result.normalized) {
       return null;
     }
@@ -125,7 +148,7 @@ export function decodeCustomPuzzle(encoded: string): Puzzle | null {
       words: result.normalized.words,
       difficulty,
       pack: "Custom",
-      clue: "Custom shared puzzle",
+      clue: result.normalized.clue,
     };
   } catch {
     return null;

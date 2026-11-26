@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Eye, EyeOff, Sparkles } from "lucide-react";
 import { useGameController } from "./features/game/useGameController";
 import { ActionBar } from "./features/ui/ActionBar";
 import { CustomBuilderModal } from "./features/ui/CustomBuilderModal";
@@ -16,6 +17,7 @@ type ActiveModal = "none" | "packs" | "custom" | "stats" | "help";
 export function App() {
   const [modal, setModal] = useState<ActiveModal>("none");
   const [hintsOpen, setHintsOpen] = useState(false);
+  const [clueHidden, setClueHidden] = useState(false);
 
   const {
     game,
@@ -85,6 +87,28 @@ export function App() {
             Unscramble all letters into{" "}
             <strong>{game.puzzle.words.length}</strong> themed words
           </p>
+
+          {game.puzzle.clue && (
+            <div className={styles.clueCard} data-testid="puzzle-clue">
+              <Sparkles size={15} className={styles.clueIcon} aria-hidden="true" />
+              {clueHidden ? (
+                <span className={styles.clueHiddenText}>
+                  Opening riddle hidden
+                </span>
+              ) : (
+                <p className={styles.clueText}>&ldquo;{game.puzzle.clue}&rdquo;</p>
+              )}
+              <button
+                type="button"
+                className={styles.clueToggle}
+                onClick={() => setClueHidden((prev) => !prev)}
+                aria-label={clueHidden ? "Show opening riddle" : "Hide opening riddle"}
+                title={clueHidden ? "Show riddle" : "Hide riddle"}
+              >
+                {clueHidden ? <Eye size={14} /> : <EyeOff size={14} />}
+              </button>
+            </div>
+          )}
         </section>
 
         {game.lastMessage && (

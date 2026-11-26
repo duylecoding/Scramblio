@@ -4,6 +4,7 @@ import {
   buildCustomPuzzleUrl,
   decodeCustomPuzzle,
   encodeCustomPuzzle,
+  MAX_CLUE_LENGTH,
   MAX_CUSTOM_WORDS,
   MAX_TOTAL_LETTERS,
   MIN_CUSTOM_WORDS,
@@ -25,12 +26,13 @@ export function CustomBuilderModal({
   onPlayCustom,
 }: CustomBuilderModalProps) {
   const [theme, setTheme] = useState("");
+  const [clue, setClue] = useState("");
   const [words, setWords] = useState<string[]>(["", "", "", ""]);
   const [copied, setCopied] = useState(false);
 
   const validation = useMemo(
-    () => validateCustomPuzzle(theme, words),
-    [theme, words]
+    () => validateCustomPuzzle(theme, words, clue),
+    [theme, words, clue]
   );
 
   const totalLetters = useMemo(
@@ -94,6 +96,23 @@ export function CustomBuilderModal({
             value={theme}
             onChange={(e) => {
               setTheme(e.target.value);
+              setCopied(false);
+            }}
+          />
+        </label>
+
+        <label className={styles.field}>
+          <span className={styles.label}>
+            Opening Riddle or Hint (optional)
+          </span>
+          <input
+            type="text"
+            className={styles.input}
+            placeholder="e.g. Spread the checkered cloth beneath shady trees..."
+            maxLength={MAX_CLUE_LENGTH}
+            value={clue}
+            onChange={(e) => {
+              setClue(e.target.value);
               setCopied(false);
             }}
           />

@@ -41,6 +41,12 @@ describe("Scramblio App UI", () => {
     expect(
       screen.getByRole("heading", { name: "Christmas" })
     ).toBeInTheDocument();
+    expect(screen.getByTestId("puzzle-clue")).toHaveTextContent(/jolly red/i);
+
+    await user.click(
+      screen.getByRole("button", { name: /hide opening riddle/i })
+    );
+    expect(screen.getByText(/opening riddle hidden/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /^hints$/i }));
     await user.click(screen.getByRole("button", { name: /show lengths/i }));
@@ -54,10 +60,17 @@ describe("Scramblio App UI", () => {
 
     await user.click(screen.getByRole("button", { name: /create/i }));
     await user.type(screen.getByPlaceholderText(/summer picnic/i), "Colors");
+    await user.type(
+      screen.getByPlaceholderText(/spread the checkered cloth/i),
+      "Roses and skies collide."
+    );
     await user.type(screen.getByLabelText("Word 1"), "red");
     await user.type(screen.getByLabelText("Word 2"), "blue");
 
     await user.click(screen.getByRole("button", { name: /play now/i }));
     expect(screen.getByRole("heading", { name: "Colors" })).toBeInTheDocument();
+    expect(screen.getByTestId("puzzle-clue")).toHaveTextContent(
+      /roses and skies collide/i
+    );
   });
 });

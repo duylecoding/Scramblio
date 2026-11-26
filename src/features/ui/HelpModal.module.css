@@ -1,0 +1,87 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.intro {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legendRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.swatch {
+  min-width: 68px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.correct {
+  background: var(--color-correct);
+  color: var(--text-on-accent);
+}
+
+.anagram {
+  background: var(--color-anagram);
+  color: var(--bg-canvas);
+}
+
+.miss {
+  background: var(--color-miss);
+  color: var(--text-on-accent);
+}
+
+.shortcutGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px var(--space-4);
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+}

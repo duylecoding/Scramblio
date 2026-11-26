@@ -1,0 +1,103 @@
+.bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background var(--dur-fast), border-color var(--dur-fast),
+    transform var(--dur-fast);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.btnActive {
+  border-color: var(--color-gold);
+  background: var(--color-gold-bg);
+  color: var(--color-gold);
+}
+
+.iconBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+.iconBtn:hover:not(:disabled) {
+  background: var(--color-miss-bg);
+  border-color: var(--color-miss-border);
+  color: var(--text-primary);
+}
+
+.iconBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.submit {
+  padding: 0 20px;
+}
+
+.submitReady,
+.primary {
+  background: var(--color-correct);
+  border-color: var(--color-correct);
+  color: var(--text-on-accent);
+  box-shadow: var(--tile-correct-shadow);
+}
+
+.submitReady:hover,
+.primary:hover {
+  background: var(--color-correct-hover);
+  border-color: var(--color-correct-hover);
+}
+
+@media (max-width: 560px) {
+  .submit {
+    width: 100%;
+  }
+  .group {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

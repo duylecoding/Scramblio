@@ -1,0 +1,94 @@
+.panel {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.panelMiss {
+  border-color: var(--color-miss);
+  box-shadow: 0 0 0 3px var(--color-miss-bg);
+  animation: rowShake 320ms ease;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+}
+
+.label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.count {
+  color: var(--text-muted);
+}
+
+.countMiss {
+  color: #f39595;
+  font-weight: 700;
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tile {
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-default);
+  background: var(--tile-bg);
+  box-shadow: var(--tile-shadow);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--tile-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  display: grid;
+  place-items: center;
+  transition: transform var(--dur-fast), background var(--dur-fast),
+    border-color var(--dur-fast);
+}
+
+.tile:hover {
+  background: var(--tile-bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.tile:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #0b0b0d;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-correct-bg);
+  border: 1px dashed var(--color-correct-border);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.readyIcon {
+  color: #8fd189;
+  flex-shrink: 0;
+}

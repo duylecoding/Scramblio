@@ -1,0 +1,133 @@
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+}
+
+.filterBtn {
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+.filterBtn:hover {
+  color: var(--text-primary);
+}
+
+.filterActive {
+  background: var(--color-accent-bg);
+  border-color: var(--color-accent-border);
+  color: var(--text-primary);
+}
+
+.progress {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.card {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-elevated);
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-hover);
+}
+
+.current {
+  border-color: var(--color-accent-border);
+  box-shadow: 0 0 0 2px var(--color-accent-bg);
+}
+
+.cardMain {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cardTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.diff {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
+.easy {
+  background: var(--color-correct-bg);
+  color: #8fd189;
+}
+
+.medium {
+  background: var(--color-anagram-bg);
+  color: #f2d16b;
+}
+
+.hard {
+  background: var(--color-miss-bg);
+  color: #f39595;
+}
+
+.cardRight {
+  display: flex;
+  align-items: center;
+}
+
+.solvedTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #8fd189;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.playIcon {
+  color: var(--text-muted);
+}

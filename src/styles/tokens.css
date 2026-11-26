@@ -1,0 +1,88 @@
+:root {
+  color-scheme: dark;
+  /* Palette — dark slate inspired by original Scramblio (#121213, #538d42, #b59f3b) */
+  --bg-canvas: #121214;
+  --bg-surface: #1a1a1f;
+  --bg-surface-elevated: #23232a;
+  --bg-surface-hover: #2c2c35;
+  --bg-backdrop: rgba(8, 8, 10, 0.76);
+
+  --border-subtle: #2b2b33;
+  --border-default: #3a3a44;
+  --border-strong: #525260;
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1b0;
+  --text-muted: #717180;
+  --text-on-accent: #ffffff;
+
+  /* Semantic game status colors */
+  --color-correct: #538d4e;
+  --color-correct-hover: #5fa059;
+  --color-correct-bg: rgba(83, 141, 78, 0.16);
+  --color-correct-border: rgba(83, 141, 78, 0.55);
+
+  --color-anagram: #c9a227;
+  --color-anagram-bg: rgba(201, 162, 39, 0.16);
+  --color-anagram-border: rgba(201, 162, 39, 0.55);
+
+  --color-miss: #cf5252;
+  --color-miss-bg: rgba(207, 82, 82, 0.15);
+  --color-miss-border: rgba(207, 82, 82, 0.55);
+
+  --color-accent: #7c8cff;
+  --color-accent-bg: rgba(124, 140, 255, 0.14);
+  --color-accent-border: rgba(124, 140, 255, 0.5);
+
+  --color-gold: #e4b94c;
+  --color-gold-bg: rgba(228, 185, 76, 0.14);
+
+  /* Tile depth shadows */
+  --tile-bg: #25252d;
+  --tile-bg-hover: #30303b;
+  --tile-shadow: 0 3px 0 #0b0b0d;
+  --tile-correct-shadow: 0 3px 0 #376133;
+  --tile-anagram-shadow: 0 3px 0 #8a6d14;
+  --tile-miss-shadow: 0 3px 0 #8f3131;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Sizing */
+  --tile-size: 46px;
+  --tile-font: 1.3rem;
+  --max-width: 720px;
+
+  /* Shadows */
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --shadow-toast: 0 10px 28px rgba(0, 0, 0, 0.45);
+
+  /* Motion */
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 130ms;
+  --dur-normal: 220ms;
+}
+
+@media (max-width: 560px) {
+  :root {
+    --tile-size: 38px;
+    --tile-font: 1.1rem;
+  }
+}
